@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CRT Cipher Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div class="container">
+    <div class="card">
+
+        <h1>🔐 CRT Cipher</h1>
+        <p class="tagline">Smart encryption using number theory</p>
+
+        <form method="POST">
+            <input type="text" name="text" placeholder="Enter your message..." required>
+            <input type="text" name="key" placeholder="Enter secret key..." required>
+
+            <select name="mode">
+                <option value="encrypt">🔒 Encrypt</option>
+                <option value="decrypt">🔓 Decrypt</option>
+            </select>
+
+            <button type="submit">✨ Process</button>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <span>Result</span>
+            <h2>{{ result }}</h2>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>
